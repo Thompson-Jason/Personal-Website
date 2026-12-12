@@ -14,13 +14,14 @@ function findTalk(slug: string) {
   return getPresentations().find((talk) => talk.slug === slug) ?? notFound();
 }
 
-type Props = { params: { slug: string } };
+type Props = { params: Promise<{ slug: string }> };
 
-export function generateMetadata({ params }: Props) {
-  const { title, description } = findTalk(params.slug);
+export async function generateMetadata({ params }: Props) {
+  const { title, description } = findTalk((await params).slug);
   return { title: `${title} | Jason Thompson`, description };
 }
 
-export default function Presentation({ params }: Props) {
-  return <Player key={params.slug} talk={findTalk(params.slug)} />;
+export default async function Presentation({ params }: Props) {
+  const { slug } = await params;
+  return <Player key={slug} talk={findTalk(slug)} />;
 }

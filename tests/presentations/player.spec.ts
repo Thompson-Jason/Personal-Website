@@ -64,7 +64,10 @@ test("enters and exits fullscreen", async ({ page }) => {
 test("the audience window follows the presenter without showing controls", async ({ page }) => {
   await open(page);
   const audience = await launch(page);
-  await expect(audience.locator("header,footer,dialog,aside,button,.lecture-timer")).toHaveCount(0);
+  // Visible only: `next dev` leaves a hidden dev-overlay button in the DOM.
+  await expect(
+    audience.locator("header,footer,dialog,aside,button,.lecture-timer").filter({ visible: true }),
+  ).toHaveCount(0);
 
   await page.keyboard.press("ArrowRight");
   await expect(audience.locator("main h2")).toHaveText("Where would you start?");

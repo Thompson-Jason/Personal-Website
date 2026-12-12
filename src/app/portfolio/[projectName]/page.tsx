@@ -3,10 +3,10 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 
-type Props = { params: { projectName: string } };
+type Props = { params: Promise<{ projectName: string }> };
 
-const ProjectPage = ({ params }: Props) => {
-  const { projectName } = params;
+const ProjectPage = async ({ params }: Props) => {
+  const { projectName } = await params;
   const project = visibleProjects.find((proj) => proj.name === projectName)!;
 
   if (!project) {
