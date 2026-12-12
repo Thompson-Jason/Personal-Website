@@ -45,3 +45,8 @@ next-env.d.ts
 .idea/personal-website.iml
 content/blog/hello-world.md
 /trash/
+
+# Playwright
+/test-results/
+/playwright-report/
+/src/presentations/test-fixture/
