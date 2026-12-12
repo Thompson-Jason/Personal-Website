@@ -88,7 +88,7 @@ npm run dev
 
 Open [the gallery](http://localhost:3000/presentations), which isn't linked in the navbar yet, or go straight to [the new slides](http://localhost:3000/presentations/designing-reliable-apis). The starter creates a cover, a question with a click-to-reveal answer, and a closing slide. It refuses to overwrite an existing folder.
 
-Each talk lives in `src/presentations/<slug>/`. The folder name becomes the URL. The gallery, static routes, and sitemap discover these folders automatically.
+Each talk lives in `content/presentations/<slug>/`. The folder name becomes the URL. The gallery, static routes, and sitemap discover these folders automatically.
 
 - Edit `metadata.json` to set the title, short toolbar label, description, and `theme`. Choose `classic`, `minimalist`, `keynote`, or `editorial`. The gallery, slides, and projector all use that choice.
 - Edit `slides.tsx` to change the exported `slides` array. Each slide has a section, title, duration in minutes, and React content. Add optional `notes`, `prompt`, and `followUp` text. The timer adds up the slide durations.

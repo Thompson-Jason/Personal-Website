@@ -372,7 +372,7 @@ export default function Player({ talk }: { talk: Talk }) {
 
   useEffect(() => {
     let active = true;
-    import(`../../presentations/${talk.slug}/slides`)
+    import(`../../../content/presentations/${talk.slug}/slides`)
       .then((module) => {
         if (!module.slides?.length) throw new Error("Empty presentation");
         if (active) setSlides(module.slides);

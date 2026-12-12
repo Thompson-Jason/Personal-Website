@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { themes, type Talk } from "./talks";
 
-const directory = join(process.cwd(), "src/presentations");
+const directory = join(process.cwd(), "content/presentations");
 
 export function getPresentations(): Talk[] {
   return readdirSync(directory, { withFileTypes: true })

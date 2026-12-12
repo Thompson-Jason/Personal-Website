@@ -11,7 +11,7 @@ if (!slug) {
   process.exit(1);
 }
 
-const folder = join("src", "presentations", slug);
+const folder = join("content", "presentations", slug);
 try {
   mkdirSync(folder);
 } catch (error) {

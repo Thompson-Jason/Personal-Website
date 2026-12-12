@@ -49,4 +49,4 @@ content/blog/hello-world.md
 # Playwright
 /test-results/
 /playwright-report/
-/src/presentations/test-fixture/
+/content/presentations/test-fixture/
