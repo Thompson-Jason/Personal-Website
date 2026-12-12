@@ -23,6 +23,9 @@ const TransitionProvider = (props: LayoutProps) => {
     [pathname, router]
   );
 
+  // The slide player and projector both need the entire viewport.
+  if (pathname.startsWith("/presentations/")) return props.children;
+
   return (
     <TransitionNavigationContext.Provider
       value={{ startNavigate, isTransitioning: false }}

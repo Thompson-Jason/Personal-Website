@@ -76,3 +76,31 @@ Key files:
 ## License
 
 This project is licensed under the GNU GENERAL PUBLIC LICENSE.
+
+## Presentations
+
+Run these commands in the website project to start a new talk.
+
+```sh
+npm run presentation:new -- "Designing Reliable APIs"
+npm run dev
+```
+
+Open [the gallery](http://localhost:3000/presentations), which isn't linked in the navbar yet, or go straight to [the new slides](http://localhost:3000/presentations/designing-reliable-apis). The starter creates a cover, a question with a click-to-reveal answer, and a closing slide. It refuses to overwrite an existing folder.
+
+Each talk lives in `content/presentations/<slug>/`. The folder name becomes the URL. The gallery, static routes, and sitemap discover these folders automatically.
+
+- Edit `metadata.json` to set the title, short toolbar label, description, and `theme`. Choose `classic`, `minimalist`, `keynote`, or `editorial`. The gallery, slides, and projector all use that choice.
+- Edit `slides.tsx` to change the exported `slides` array. Each slide has a section, title, duration in minutes, and React content. Add optional `notes`, `prompt`, and `followUp` text. The timer adds up the slide durations.
+- Use the [shared layouts](src/components/presentations/slides.tsx) for covers, rows, flows, tables, and code. For a custom slide, pass JSX as `content`.
+- Set `revealContent: true` to reserve space for an answer until the next advance. For a button-driven demo, set `demoSteps` to the number of states and read `{ step, advance }` from `useContext(Demo)` inside the demo component. The player synchronizes this zero-based step between windows.
+
+### Presenting
+
+Use the arrows, Space, or a horizontal swipe to navigate. Press **G** for the overview, **N** for notes, and **F** for fullscreen. A link like `/presentations/designing-reliable-apis#2` opens slide 2. Click the talk label to return to the gallery.
+
+For a projector, extend the desktop, press **P**, allow the pop-up, and move the audience window to the projector. Press **F** there. The laptop shows notes, the next slide, and the timer. Press **P** again on the laptop to end the session.
+
+**Publishing makes the entire talk public, including notes.** The audience window hides notes, but visitors can open them on their own devices. Keep confidential material out of the deck.
+
+Run `npm run test:presentations` with Chrome installed to check the controls and projector sync. The tests create a temporary talk from the starter and remove it afterwards. Run `npm run build` to include all talks in the site's static export.

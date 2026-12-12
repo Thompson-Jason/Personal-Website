@@ -1,3 +1,4 @@
+import { getPresentations } from "@/lib/presentations";
 import { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
 import { visibleProjects } from "@/data/projects";
@@ -58,5 +59,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
-  return [...staticRoutes, ...postRoutes, ...projectRoutes];
+  const talks = getPresentations().map(({ slug }) => ({
+    url: `${baseUrl}/presentations/${slug}`,
+  }));
+  // Leave the gallery out until there's something in it.
+  const gallery = talks.length ? [{ url: `${baseUrl}/presentations` }, ...talks] : [];
+  return [...staticRoutes, ...postRoutes, ...projectRoutes, ...gallery];
 }

@@ -5,7 +5,8 @@ const config: Config = {
   // Scan everything under src/, not just pages/components/app - class names
   // that only live in src/constants (or anywhere else) need to be found too,
   // or Tailwind silently omits them from the generated CSS.
-  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  // Talks in content/presentations are code too, so their classes count.
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}", "./content/presentations/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
