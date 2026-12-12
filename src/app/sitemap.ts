@@ -5,6 +5,8 @@ import { visibleProjects } from "@/data/projects";
 
 const baseUrl = "https://jasonthompson.org";
 
+export const dynamic = "force-static";
+
 // Static routes have no real "last modified" signal (no CMS timestamp, no
 // git-derived date at build time), so rather than faking freshness with
 // `new Date()` on every build, we anchor them to a fixed date.

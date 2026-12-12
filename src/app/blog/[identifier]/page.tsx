@@ -28,9 +28,9 @@ export async function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: {
-  params: { identifier: string };
+  params: Promise<{ identifier: string }>;
 }): Promise<Metadata> {
-  const identifier = params.identifier;
+  const { identifier } = await params;
   let post;
   if (/^\d+$/.test(identifier)) {
     post = getPostByNumber(Number(identifier));
@@ -76,9 +76,9 @@ export async function generateMetadata({
 export default async function BlogPostByIdentifier({
   params,
 }: {
-  params: { identifier: string };
+  params: Promise<{ identifier: string }>;
 }) {
-  const identifier = params.identifier;
+  const { identifier } = await params;
   let post;
   if (/^\d+$/.test(identifier)) {
     post = getPostByNumber(Number(identifier));
