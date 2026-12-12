@@ -163,9 +163,10 @@ function App({ label }: { label: string }) {
     }
   }
 
-  const awaitingReveal = slides[index].revealContent && step === 0;
+  const reveals = slides[index].revealContent || slides[index].revealSteps;
+  const awaitingReveal = !!reveals && step < stepCount(slides[index]) - 1;
   function navigate(delta: number) {
-    if (awaitingReveal && delta > 0) setStep(1);
+    if (awaitingReveal && delta > 0) setStep(step + 1);
     else goTo(index + delta);
   }
 
@@ -221,7 +222,7 @@ function App({ label }: { label: string }) {
     <main
       className="frame relative min-w-0 flex-1"
       aria-roledescription="presentation"
-      onClick={awaitingReveal ? () => setStep(1) : undefined}
+      onClick={awaitingReveal ? () => setStep(step + 1) : undefined}
       onTouchStart={(e) => {
         start.current = e.touches.length === 1 ? [e.touches[0].clientX, e.touches[0].clientY] : null;
       }}

@@ -15,6 +15,7 @@ const links = [
   { url: "/skills", title: "Skills" },
   { url: "/portfolio", title: "Portfolio" },
   { url: "/blog", title: "Blog" },
+  { url: "/presentations", title: "Talks" },
 ];
 
 const Navbar = () => {
@@ -75,8 +76,8 @@ const Navbar = () => {
   };
 
   return (
-    <div className="h-full flex items-center justify-between px-4 sm:px-8 md:px-12 lg:px-20 xl:px-48 text-xl relative">
-      <div className="hidden md:flex gap-4 w-1/3 text-primary-accent">
+    <div className="h-full flex items-center justify-between px-4 sm:px-8 md:px-12 lg:px-20 xl:px-28 2xl:px-48 text-xl relative">
+      <div className="hidden lg:flex gap-1 xl:gap-3 text-base 2xl:text-lg text-primary-accent">
         {links.map((link) => (
           <NavLink link={link} key={link.url} />
         ))}
@@ -101,7 +102,7 @@ const Navbar = () => {
           </span>
         </Link>
       </div>
-      <div className="hidden md:flex gap-4">
+      <div className="hidden lg:flex gap-4">
         {/* <a
           href="/resume.pdf"
           download="resume.pdf"
@@ -134,7 +135,7 @@ const Navbar = () => {
           />
         </Link>
       </div>
-      <div className="md:hidden w-1/3">
+      <div className="lg:hidden w-1/3">
         <button
           className="w-10 h-8 flex flex-col justify-between z-50 relative"
           onClick={() => setOpen(!open)}

@@ -102,6 +102,8 @@ export type SlideData = {
   setup?: string;
   demoSteps?: number;
   revealContent?: boolean;
+  /** How many times Next reveals another item before leaving the slide. */
+  revealSteps?: number;
   followUp?: string;
   layout?: "cover" | "split" | "statement" | "bio";
   content: ReactNode;
@@ -109,7 +111,10 @@ export type SlideData = {
 
 export const DeckContext = createContext<SlideData[]>([]);
 export const useSlides = () => useContext(DeckContext);
-export const stepCount = (slide: SlideData) => (slide.revealContent ? 2 : (slide.demoSteps ?? 1));
+export const stepCount = (slide: SlideData) => {
+  if (slide.revealContent) return 2;
+  return slide.revealSteps ? slide.revealSteps + 1 : (slide.demoSteps ?? 1);
+};
 
 export function Slide({ slide }: { slide: SlideData }) {
   const { step } = useContext(Demo);
