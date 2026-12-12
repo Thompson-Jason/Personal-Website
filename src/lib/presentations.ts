@@ -10,7 +10,8 @@ export function getPresentations(): Talk[] {
     .map(({ name: slug }) => {
       const file = join(directory, slug, "metadata.json");
       const data = JSON.parse(readFileSync(file, "utf8"));
-      if (!data.title || !data.description || !data.label || !themes.includes(data.theme)) {
+      const { title, description, label, theme, expandFollowUp = false } = data;
+      if (!title || !description || !label || !themes.includes(theme) || typeof expandFollowUp !== "boolean") {
         throw new Error(`Invalid presentation metadata in ${file}`);
       }
       return { ...data, slug };

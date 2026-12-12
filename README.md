@@ -90,7 +90,7 @@ Open [the gallery](http://localhost:3000/presentations), which isn't linked in t
 
 Each talk lives in `content/presentations/<slug>/`. The folder name becomes the URL. The gallery, static routes, and sitemap discover these folders automatically.
 
-- Edit `metadata.json` to set the title, short toolbar label, description, and `theme`. Choose `classic`, `minimalist`, `keynote`, or `editorial`. The gallery, slides, and projector all use that choice.
+- Edit `metadata.json` to set the title, short toolbar label, description, and `theme`. Choose `classic`, `minimalist`, `keynote`, or `editorial`. The gallery, slides, and projector all use that choice. Set `"expandFollowUp": true` to show each slide’s optional follow-up already open in the notes. It is closed by default, and you can still open or close it on each slide.
 - Edit `slides.tsx` to change the exported `slides` array. Each slide has a section, title, duration in minutes, and React content. Add optional `notes`, `prompt`, and `followUp` text. The timer adds up the slide durations.
 - Use the [shared layouts](src/components/presentations/slides.tsx) for covers, rows, flows, tables, and code. For a custom slide, pass JSX as `content`.
 - Set `revealContent: true` to reserve space for an answer until the next advance. For a button-driven demo, set `demoSteps` to the number of states and read `{ step, advance }` from `useContext(Demo)` inside the demo component. The player synchronizes this zero-based step between windows.

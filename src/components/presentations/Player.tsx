@@ -18,7 +18,7 @@ import { Demo, DeckContext, useSlides, stepCount, Slide, type SlideData } from "
 import type { Talk } from "@/lib/talks";
 import "./player.css";
 import { isAudience, useAudience, useProjector, sendCommand } from "./audience";
-import { Presenter, SpeakerNotes } from "./Presenter";
+import { ExpandFollowUp, Presenter, SpeakerNotes } from "./Presenter";
 
 const number = (value: number) => String(value).padStart(2, "0");
 function Overview({
@@ -397,7 +397,9 @@ export default function Player({ talk }: { talk: Talk }) {
   return (
     <DeckContext.Provider value={slides}>
       <div className="talk-player" data-theme={talk.theme}>
-        {isAudience() ? <Audience /> : <App label={talk.label} />}
+        <ExpandFollowUp.Provider value={talk.expandFollowUp ?? false}>
+          {isAudience() ? <Audience /> : <App label={talk.label} />}
+        </ExpandFollowUp.Provider>
       </div>
     </DeckContext.Provider>
   );
