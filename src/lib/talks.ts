@@ -6,4 +6,5 @@ export type Talk = {
   label: string;
   description: string;
   theme: (typeof themes)[number];
+  expandFollowUp?: boolean;
 };

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { Clock3, MonitorUp, Pause, Play, RotateCcw } from "lucide-react";
 import { Slide, useSlides } from "./slides";
 import type { useProjector } from "./audience";
@@ -59,8 +59,11 @@ function LectureTimer() {
   );
 }
 
+export const ExpandFollowUp = createContext(false);
+
 export function SpeakerNotes({ index }: { index: number }) {
   const slide = useSlides()[index];
+  const expanded = useContext(ExpandFollowUp);
   return (
     <div className="note-text">
       <div className="timing flex items-center">
@@ -76,7 +79,7 @@ export function SpeakerNotes({ index }: { index: number }) {
         </div>
       )}
       {slide.followUp && (
-        <details className="follow-up">
+        <details className="follow-up" open={expanded}>
           <summary>Optional follow-up</summary>
           <p>{slide.followUp}</p>
         </details>
