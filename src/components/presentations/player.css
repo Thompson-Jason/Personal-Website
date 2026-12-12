@@ -387,11 +387,16 @@
 .talk-player .map-node.panel { display: flex; align-items: center; justify-content: center; gap: .65em; padding: 1.05em .2em; font: 600 1.03em/1.2 var(--display); letter-spacing: -.025em; }
 .talk-player .map-node.highlight { border-color: var(--blue); background: color-mix(in srgb, var(--blue) 12%, transparent); }
 .talk-player .system-map svg { color: var(--blue); width: 1.35em; height: 1.35em; justify-self: center; }
+.talk-player .server-stack, .talk-player .fan { display: grid; grid-template-rows: repeat(3, 1fr); gap: .4em; align-self: stretch; }
+.talk-player .fan { align-items: center; }
+.talk-player .server-stack .map-node.panel { padding-block: .6em; }
 .talk-player .cache-path { grid-column: 5; display: grid; gap: .24em; padding-bottom: .24em; }
-.talk-player .mail-path { grid-column: 5/-1; display: grid; grid-template-columns: subgrid; align-items: center; row-gap: .24em; padding-top: .24em; }
-.talk-player .mail-path > :first-child { grid-column: 3; }
-.talk-player .mail-path > :nth-child(2) { grid-area: 2/3; }
-.talk-player .mail-path > :nth-child(3) { grid-area: 2/2; }
+.talk-player .mail-path { grid-column: 3/-1; display: grid; grid-template-columns: subgrid; align-items: center; row-gap: .24em; padding-top: .24em; }
+.talk-player .mail-path > :first-child { grid-column: 5; }
+.talk-player .mail-path > :nth-child(2) { grid-area: 2/5; }
+.talk-player .mail-path > :nth-child(3) { grid-area: 2/4; }
+.talk-player .mail-path > :nth-child(4) { grid-area: 2/3; }
+.talk-player .mail-path > :nth-child(5) { grid-area: 2/2; }
 .talk-player .mail-path > :last-child { grid-area: 2/1; }
 .talk-player .architecture .caption { margin-top: 1em; }
 @container (aspect-ratio > 2.1) {
@@ -402,7 +407,10 @@
   .talk-player .system-map { font-size: .84em; grid-template-columns: 1fr 1.3em 1fr 1.3em 1fr 1.3em 1fr; }
   .talk-player .system-map.basic { grid-template-columns: 1fr 1.5em 1fr 1.5em 1fr; }
   .talk-player .map-node.panel { text-align: center; height: 100%; flex-direction: column; font-size: .92em; padding: .85em .15em; }
-  .talk-player .main-path > svg, .talk-player .mail-path > svg { width: 1em; }
+  .talk-player .main-path > svg, .talk-player .fan svg, .talk-player .mail-path > svg { width: 1em; }
+  /* Stacked servers drop their icons so the diagram still fits a narrow screen. */
+  .talk-player .server-stack .map-node.panel { padding-block: .45em; }
+  .talk-player .server-stack svg { display: none; }
 }
 
 /* presenter */
